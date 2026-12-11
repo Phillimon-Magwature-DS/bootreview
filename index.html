@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BootReview • Startup review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ee;color:#143832;font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header,main{max-width:1220px;margin:auto;padding:24px 5%}header{border-bottom:1px solid #b5c4bc}
+h1{font-size:clamp(2.3rem,6vw,4rem);letter-spacing:-.07em;line-height:1;margin:8px 0 10px}
+h2{font-size:1.25rem;margin:0 0 12px}h3{margin-bottom:4px}p{margin:6px 0 16px}main{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+section{background:white;border:1px solid #cdd8ce;padding:20px;border-radius:10px}textarea{background:#102f2a;color:#f4f8eb;width:100%;height:235px;padding:10px;font:15px/1.6 monospace}
+label{display:block;margin:12px 0 4px;font-weight:600}input,button{font:inherit;max-width:100%}input[type=number]{width:6em}
+button{background:#175642;color:white;padding:7px 14px;border:0;border-radius:5px;cursor:pointer;margin:8px 0}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d58c20}
+#metric{font-size:2rem;font-weight:700}pre{white-space:pre-wrap;font-size:.95rem}li{margin-bottom:8px}#status{background:#f8edce;padding:9px 12px}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+</style>
+<header><h1>BootReview</h1><p>Review QNX startup order, inspect configured waits and check a serial capture before signing off a boot change.</p></header>
+<main><section><h2>Startup buildfile</h2><label for="file">Open a buildfile</label><input id="file" type="file">
+<label for="src">Edit startup commands</label><textarea id="src" spellcheck="false"></textarea>
+<label for="limit">Wait budget (seconds)</label><input id="limit" type="number" min="0" step=".1" value="10">
+<label for="log">Optional plain-text serial capture</label><input id="log" type="file"><p id="logName"></p>
+<button id="run">Analyze startup</button> <button id="save">Export JSON</button></section>
+<section aria-live="polite"><h2>Configured wait allowance</h2><div id="metric"></div><p>Sum of supported foreground wait timeouts. A device that is ready can satisfy a wait immediately.</p><div id="status"></div><h3>Waits in startup order</h3><pre id="waits"></pre><h3>Checkpoints</h3><pre id="points"></pre><h3>Commands</h3><pre id="order"></pre></section></main>
+<script src="analyze.js"></script><script src="budget.js"></script><script src="app.js"></script></html>

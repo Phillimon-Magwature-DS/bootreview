@@ -1,0 +1,5 @@
+BootReview   |   /tmp/qnx-disk.build
+  L10  reopen /dev/con1   5.0s (default)
+  L15  waitfor /bin   10.0s
+Configured wait allowance: 15.0s
+No foreground-shell delays flagged.

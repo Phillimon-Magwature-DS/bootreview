@@ -1,0 +1,6 @@
+[+script] .script = {
+    reopen /dev/con1
+    [+session] esh &
+    display_msg Starting telemetry
+    telemetry-service &
+}

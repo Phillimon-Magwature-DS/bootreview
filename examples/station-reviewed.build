@@ -1,0 +1,8 @@
+[+script] station = {
+    reopen /dev/console
+    waitfor /dev/io-ready 2.5
+    display_msg ACQUISITION_READY
+    [+session] esh &
+    waitfor /dev/optional-panel 2
+    display_msg PANEL_CHECK_COMPLETE
+}

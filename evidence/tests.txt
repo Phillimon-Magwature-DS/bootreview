@@ -1,0 +1,28 @@
+✔ flags delayed next command across script blocks (3.429704ms)
+✔ accepts esh & (0.419002ms)
+✔ accepts sh -c 'echo hello' (0.360162ms)
+✔ accepts sh /etc/start (0.140872ms)
+✔ accepts display_msg esh (0.181469ms)
+✔ trailing shell has no later startup command (0.263942ms)
+✔ ignores literal payloads in other blocks (0.247041ms)
+✔ labels external and incomplete inputs (0.398785ms)
+✔ adds implicit reopen and explicit waits (0.583971ms)
+✔ budget equality passes (0.354963ms)
+✔ budget excess fails (0.233315ms)
+✔ external modifiers respect persistent and local scope (0.191808ms)
+✔ qualified external utility excluded (0.239958ms)
+✔ invalid timeout reports partial analysis (0.255827ms)
+✔ checkpoint uses only preceding waits (0.211886ms)
+✔ ordered log matching handles gaps and duplicate markers (0.339454ms)
+✔ partial and reversed lines do not count as ordered matches (0.581896ms)
+✔ CLI emits a failing budget as valid JSON (110.678382ms)
+✔ CLI matches reviewed example and sample capture (81.173799ms)
+✔ CLI rejects invalid policy and missing files (252.839805ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 621.523276

@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "file": "examples/station-reviewed.build",
+  "commands": [
+    {
+      "external": false,
+      "executable": "reopen",
+      "line": 2,
+      "text": "reopen /dev/console",
+      "name": "reopen",
+      "background": false,
+      "args": [
+        "/dev/console"
+      ]
+    },
+    {
+      "external": false,
+      "executable": "waitfor",
+      "line": 3,
+      "text": "waitfor /dev/io-ready 2.5",
+      "name": "waitfor",
+      "background": false,
+      "args": [
+        "/dev/io-ready",
+        "2.5"
+      ]
+    },
+    {
+      "external": false,
+      "executable": "display_msg",
+      "line": 4,
+      "text": "display_msg ACQUISITION_READY",
+      "name": "display_msg",
+      "background": false,
+      "args": [
+        "ACQUISITION_READY"
+      ]
+    },
+    {
+      "external": false,
+      "executable": "esh",
+      "line": 5,
+      "text": "[+session] esh &",
+      "name": "esh",
+      "background": true,
+      "args": [
+        "&"
+      ]
+    },
+    {
+      "external": false,
+      "executable": "waitfor",
+      "line": 6,
+      "text": "waitfor /dev/optional-panel 2",
+      "name": "waitfor",
+      "background": false,
+      "args": [
+        "/dev/optional-panel",
+        "2"
+      ]
+    },
+    {
+      "external": false,
+      "executable": "display_msg",
+      "line": 7,
+      "text": "display_msg PANEL_CHECK_COMPLETE",
+      "name": "display_msg",
+      "background": false,
+      "args": [
+        "PANEL_CHECK_COMPLETE"
+      ]
+    }
+  ],
+  "findings": [],
+  "waits": [
+    {
+      "line": 2,
+      "operation": "reopen",
+      "path": "/dev/console",
+      "seconds": 5,
+      "implicit": true,
+      "cumulativeSeconds": 5
+    },
+    {
+      "line": 3,
+      "operation": "waitfor",
+      "path": "/dev/io-ready",
+      "seconds": 2.5,
+      "implicit": false,
+      "cumulativeSeconds": 7.5
+    },
+    {
+      "line": 6,
+      "operation": "waitfor",
+      "path": "/dev/optional-panel",
+      "seconds": 2,
+      "implicit": false,
+      "cumulativeSeconds": 9.5
+    }
+  ],
+  "checkpoints": [
+    {
+      "line": 4,
+      "label": "ACQUISITION_READY",
+      "knownSeconds": 7.5
+    },
+    {
+      "line": 7,
+      "label": "PANEL_CHECK_COMPLETE",
+      "knownSeconds": 9.5
+    }
+  ],
+  "notes": [],
+  "knownSeconds": 9.5,
+  "limitSeconds": 10,
+  "overBudget": false,
+  "observations": [
+    {
+      "line": 4,
+      "label": "ACQUISITION_READY",
+      "knownSeconds": 7.5,
+      "captureLine": 2
+    },
+    {
+      "line": 7,
+      "label": "PANEL_CHECK_COMPLETE",
+      "knownSeconds": 9.5,
+      "captureLine": 3
+    }
+  ],
+  "status": 0
+}
